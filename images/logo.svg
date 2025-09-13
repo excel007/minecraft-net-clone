@@ -1,0 +1,12 @@
+<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minecraft-style logo placeholder -->
+  <rect x="0" y="0" width="120" height="40" fill="#1a1a1a" stroke="#00d4aa" stroke-width="2"/>
+  <text x="60" y="25" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#00d4aa">MINECRAFT</text>
+  <!-- Pixelated decoration -->
+  <rect x="10" y="8" width="4" height="4" fill="#00d4aa"/>
+  <rect x="14" y="8" width="4" height="4" fill="#74b9ff"/>
+  <rect x="18" y="8" width="4" height="4" fill="#fdcb6e"/>
+  <rect x="106" y="28" width="4" height="4" fill="#00d4aa"/>
+  <rect x="102" y="28" width="4" height="4" fill="#74b9ff"/>
+  <rect x="98" y="28" width="4" height="4" fill="#fdcb6e"/>
+</svg>

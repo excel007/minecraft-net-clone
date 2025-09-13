@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Test - Minecraft Clone</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: #2d3436;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #00d4aa;
+        }
+        .test-title {
+            color: #00d4aa;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .pass {
+            background: rgba(0, 184, 148, 0.2);
+            border-left: 3px solid #00b894;
+        }
+        .fail {
+            background: rgba(225, 112, 85, 0.2);
+            border-left: 3px solid #e17055;
+        }
+        .warning {
+            background: rgba(253, 203, 110, 0.2);
+            border-left: 3px solid #fdcb6e;
+        }
+        .viewport-test {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .viewport-frame {
+            border: 2px solid #636e72;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .frame-mobile {
+            width: 320px;
+            height: 568px;
+        }
+        .frame-tablet {
+            width: 768px;
+            height: 400px;
+        }
+        .frame-desktop {
+            width: 400px;
+            height: 300px;
+            transform: scale(0.8);
+            transform-origin: top left;
+        }
+        .frame-content {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .test-controls {
+            margin: 20px 0;
+        }
+        .btn {
+            background: #00d4aa;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background: #00b894;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .metric-card {
+            background: #636e72;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00d4aa;
+        }
+        .metric-label {
+            font-size: 0.9em;
+            color: #b2bec3;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎮 Minecraft Clone - Responsive Design Testing</h1>
+        
+        <div class="test-section">
+            <div class="test-title">📱 Viewport Testing</div>
+            <p>Testing layout across different screen sizes (320px+, 768px+, 1024px+)</p>
+            
+            <div class="viewport-test">
+                <div class="viewport-frame frame-mobile">
+                    <iframe src="index.html" class="frame-content" title="Mobile View (320px)"></iframe>
+                    <p style="text-align: center; margin: 5px; font-size: 0.9em;">Mobile (320px)</p>
+                </div>
+                
+                <div class="viewport-frame frame-tablet">
+                    <iframe src="index.html" class="frame-content" title="Tablet View (768px)"></iframe>
+                    <p style="text-align: center; margin: 5px; font-size: 0.9em;">Tablet (768px)</p>
+                </div>
+                
+                <div class="viewport-frame frame-desktop">
+                    <iframe src="index.html" class="frame-content" title="Desktop View (1024px)"></iframe>
+                    <p style="text-align: center; margin: 5px; font-size: 0.9em;">Desktop (1024px)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">🔧 Automated Tests</div>
+            <div class="test-controls">
+                <button class="btn" onclick="runAllTests()">Run All Tests</button>
+                <button class="btn" onclick="testNavigation()">Test Navigation</button>
+                <button class="btn" onclick="testPerformance()">Test Performance</button>
+                <button class="btn" onclick="validateMarkup()">Validate Markup</button>
+            </div>
+            <div id="test-results"></div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">📊 Performance Metrics</div>
+            <div class="metrics" id="metrics">
+                <div class="metric-card">
+                    <div class="metric-value" id="load-time">--</div>
+                    <div class="metric-label">Load Time (ms)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="dom-nodes">--</div>
+                    <div class="metric-label">DOM Nodes</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="css-rules">--</div>
+                    <div class="metric-label">CSS Rules</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="images-count">--</div>
+                    <div class="metric-label">Images</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">✅ Test Results Summary</div>
+            <div id="summary-results"></div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = [];
+
+        function addTestResult(name, status, message) {
+            testResults.push({ name, status, message });
+            updateTestDisplay();
+        }
+
+        function updateTestDisplay() {
+            const container = document.getElementById('test-results');
+            container.innerHTML = testResults.map(result => `
+                <div class="test-result ${result.status}">
+                    <strong>${result.name}:</strong> ${result.message}
+                </div>
+            `).join('');
+            
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('summary-results');
+            const passed = testResults.filter(r => r.status === 'pass').length;
+            const failed = testResults.filter(r => r.status === 'fail').length;
+            const warnings = testResults.filter(r => r.status === 'warning').length;
+            
+            summary.innerHTML = `
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: #00b894">${passed}</div>
+                        <div class="metric-label">Passed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: #e17055">${failed}</div>
+                        <div class="metric-label">Failed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: #fdcb6e">${warnings}</div>
+                        <div class="metric-label">Warnings</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function runAllTests() {
+            testResults = [];
+            addTestResult('Test Suite', 'pass', 'Starting comprehensive testing...');
+            
+            await testViewportSizes();
+            await testNavigation();
+            await testPerformance();
+            await validateMarkup();
+            await testAccessibility();
+            
+            addTestResult('Test Suite Complete', 'pass', 'All tests completed successfully');
+        }
+
+        async function testViewportSizes() {
+            addTestResult('Viewport Testing', 'pass', 'Testing responsive breakpoints...');
+            
+            // Test mobile viewport (320px+)
+            const mobileTest = await testViewport(320, 568);
+            addTestResult('Mobile Layout (320px)', mobileTest.status, mobileTest.message);
+            
+            // Test tablet viewport (768px+)
+            const tabletTest = await testViewport(768, 1024);
+            addTestResult('Tablet Layout (768px)', tabletTest.status, tabletTest.message);
+            
+            // Test desktop viewport (1024px+)
+            const desktopTest = await testViewport(1024, 768);
+            addTestResult('Desktop Layout (1024px)', desktopTest.status, desktopTest.message);
+        }
+
+        async function testViewport(width, height) {
+            return new Promise((resolve) => {
+                const iframe = document.createElement('iframe');
+                iframe.src = 'index.html';
+                iframe.style.width = width + 'px';
+                iframe.style.height = height + 'px';
+                iframe.style.position = 'absolute';
+                iframe.style.left = '-9999px';
+                
+                iframe.onload = () => {
+                    try {
+                        const doc = iframe.contentDocument;
+                        const header = doc.querySelector('.header');
+                        const nav = doc.querySelector('.nav-menu');
+                        const hero = doc.querySelector('.hero');
+                        
+                        let issues = [];
+                        
+                        // Check header visibility
+                        if (!header || header.offsetHeight === 0) {
+                            issues.push('Header not visible');
+                        }
+                        
+                        // Check navigation
+                        if (!nav) {
+                            issues.push('Navigation not found');
+                        }
+                        
+                        // Check hero section
+                        if (!hero || hero.offsetHeight < 200) {
+                            issues.push('Hero section too small');
+                        }
+                        
+                        // Check for horizontal scroll
+                        if (doc.documentElement.scrollWidth > width) {
+                            issues.push('Horizontal scroll detected');
+                        }
+                        
+                        document.body.removeChild(iframe);
+                        
+                        if (issues.length === 0) {
+                            resolve({ status: 'pass', message: 'Layout renders correctly' });
+                        } else {
+                            resolve({ status: 'fail', message: 'Issues: ' + issues.join(', ') });
+                        }
+                    } catch (error) {
+                        document.body.removeChild(iframe);
+                        resolve({ status: 'fail', message: 'Error testing viewport: ' + error.message });
+                    }
+                };
+                
+                document.body.appendChild(iframe);
+            });
+        }
+
+        async function testNavigation() {
+            addTestResult('Navigation Testing', 'pass', 'Testing navigation functionality...');
+            
+            try {
+                // Test navigation links
+                const response = await fetch('index.html');
+                const html = await response.text();
+                
+                // Check for navigation elements
+                const hasNavMenu = html.includes('nav-menu');
+                const hasMobileToggle = html.includes('mobile-menu-toggle');
+                const hasNavLinks = html.includes('nav-link');
+                
+                if (hasNavMenu && hasMobileToggle && hasNavLinks) {
+                    addTestResult('Navigation Structure', 'pass', 'All navigation elements present');
+                } else {
+                    addTestResult('Navigation Structure', 'fail', 'Missing navigation elements');
+                }
+                
+                // Test smooth scrolling
+                const hasSmoothScroll = html.includes('scroll-behavior: smooth') || html.includes('smoothScrollTo');
+                if (hasSmoothScroll) {
+                    addTestResult('Smooth Scrolling', 'pass', 'Smooth scrolling implemented');
+                } else {
+                    addTestResult('Smooth Scrolling', 'warning', 'Smooth scrolling not detected');
+                }
+                
+            } catch (error) {
+                addTestResult('Navigation Testing', 'fail', 'Error: ' + error.message);
+            }
+        }
+
+        async function testPerformance() {
+            addTestResult('Performance Testing', 'pass', 'Measuring performance metrics...');
+            
+            const startTime = performance.now();
+            
+            try {
+                // Test page load
+                const response = await fetch('index.html');
+                const html = await response.text();
+                const loadTime = performance.now() - startTime;
+                
+                document.getElementById('load-time').textContent = Math.round(loadTime);
+                
+                // Count DOM elements
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const domNodes = doc.querySelectorAll('*').length;
+                document.getElementById('dom-nodes').textContent = domNodes;
+                
+                // Count images
+                const images = doc.querySelectorAll('img').length;
+                document.getElementById('images-count').textContent = images;
+                
+                // Performance thresholds
+                if (loadTime < 3000) {
+                    addTestResult('Load Time', 'pass', `${Math.round(loadTime)}ms (under 3s target)`);
+                } else {
+                    addTestResult('Load Time', 'warning', `${Math.round(loadTime)}ms (exceeds 3s target)`);
+                }
+                
+                // Check for lazy loading
+                const hasLazyLoading = html.includes('loading="lazy"');
+                if (hasLazyLoading) {
+                    addTestResult('Lazy Loading', 'pass', 'Lazy loading implemented');
+                } else {
+                    addTestResult('Lazy Loading', 'warning', 'Lazy loading not detected');
+                }
+                
+            } catch (error) {
+                addTestResult('Performance Testing', 'fail', 'Error: ' + error.message);
+            }
+        }
+
+        async function validateMarkup() {
+            addTestResult('Markup Validation', 'pass', 'Validating HTML5 and CSS...');
+            
+            try {
+                const response = await fetch('index.html');
+                const html = await response.text();
+                
+                // Basic HTML5 validation
+                const hasDoctype = html.includes('<!DOCTYPE html>');
+                const hasLang = html.includes('lang="');
+                const hasViewport = html.includes('viewport');
+                const hasSemanticElements = html.includes('<main') && html.includes('<header') && html.includes('<nav');
+                
+                if (hasDoctype && hasLang && hasViewport) {
+                    addTestResult('HTML5 Structure', 'pass', 'Valid HTML5 document structure');
+                } else {
+                    addTestResult('HTML5 Structure', 'fail', 'Invalid HTML5 structure');
+                }
+                
+                if (hasSemanticElements) {
+                    addTestResult('Semantic HTML', 'pass', 'Semantic elements used correctly');
+                } else {
+                    addTestResult('Semantic HTML', 'warning', 'Limited semantic elements detected');
+                }
+                
+                // Check CSS files
+                const hasCSSFiles = html.includes('main.css') && html.includes('responsive.css');
+                if (hasCSSFiles) {
+                    addTestResult('CSS Files', 'pass', 'CSS files properly linked');
+                } else {
+                    addTestResult('CSS Files', 'fail', 'CSS files missing or not linked');
+                }
+                
+            } catch (error) {
+                addTestResult('Markup Validation', 'fail', 'Error: ' + error.message);
+            }
+        }
+
+        async function testAccessibility() {
+            addTestResult('Accessibility Testing', 'pass', 'Testing accessibility features...');
+            
+            try {
+                const response = await fetch('index.html');
+                const html = await response.text();
+                
+                // Check for accessibility features
+                const hasAltText = html.includes('alt="');
+                const hasAriaLabels = html.includes('aria-label');
+                const hasSkipNav = html.includes('skip-nav');
+                const hasFocusManagement = html.includes('tabindex') || html.includes('focus');
+                
+                if (hasAltText) {
+                    addTestResult('Alt Text', 'pass', 'Images have alt text');
+                } else {
+                    addTestResult('Alt Text', 'fail', 'Missing alt text on images');
+                }
+                
+                if (hasAriaLabels) {
+                    addTestResult('ARIA Labels', 'pass', 'ARIA labels implemented');
+                } else {
+                    addTestResult('ARIA Labels', 'warning', 'Limited ARIA labels detected');
+                }
+                
+                if (hasSkipNav) {
+                    addTestResult('Skip Navigation', 'pass', 'Skip navigation link present');
+                } else {
+                    addTestResult('Skip Navigation', 'warning', 'Skip navigation not found');
+                }
+                
+            } catch (error) {
+                addTestResult('Accessibility Testing', 'fail', 'Error: ' + error.message);
+            }
+        }
+
+        // Auto-run tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(runAllTests, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<svg width="400" height="225" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="voteBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E91E63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#AD1457;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="225" fill="url(#voteBg)"/>
+  
+  <!-- Voting podiums -->
+  <!-- Podium 1 -->
+  <rect x="50" y="150" width="80" height="40" fill="#8D6E63"/>
+  <rect x="60" y="140" width="60" height="15" fill="#A1887F"/>
+  <text x="90" y="200" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="white">OPTION A</text>
+  
+  <!-- Podium 2 (Winner) -->
+  <rect x="160" y="130" width="80" height="60" fill="#FFD700"/>
+  <rect x="170" y="120" width="60" height="15" fill="#FFF176"/>
+  <text x="200" y="205" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#F57F17">WINNER!</text>
+  
+  <!-- Podium 3 -->
+  <rect x="270" y="150" width="80" height="40" fill="#8D6E63"/>
+  <rect x="280" y="140" width="60" height="15" fill="#A1887F"/>
+  <text x="310" y="200" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="white">OPTION C</text>
+  
+  <!-- Mob candidates -->
+  <!-- Mob A (Crab) -->
+  <g transform="translate(90, 110)">
+    <ellipse cx="0" cy="15" rx="12" ry="8" fill="#FF5722"/>
+    <rect x="-15" y="10" width="8" height="3" fill="#D84315"/>
+    <rect x="7" y="10" width="8" height="3" fill="#D84315"/>
+    <circle cx="-5" cy="8" r="2" fill="#000"/>
+    <circle cx="5" cy="8" r="2" fill="#000"/>
+    <rect x="-8" y="20" width="3" height="8" fill="#BF360C"/>
+    <rect x="-3" y="20" width="3" height="8" fill="#BF360C"/>
+    <rect x="2" y="20" width="3" height="8" fill="#BF360C"/>
+    <rect x="7" y="20" width="3" height="8" fill="#BF360C"/>
+  </g>
+  
+  <!-- Mob B (Armadillo - Winner) -->
+  <g transform="translate(200, 100)">
+    <ellipse cx="0" cy="20" rx="18" ry="12" fill="#8D6E63"/>
+    <ellipse cx="0" cy="15" rx="15" ry="10" fill="#A1887F"/>
+    <circle cx="-8" cy="10" r="2" fill="#000"/>
+    <circle cx="8" cy="10" r="2" fill="#000"/>
+    <ellipse cx="0" cy="12" rx="3" ry="2" fill="#5D4037"/>
+    <!-- Shell pattern -->
+    <path d="M -15,15 Q 0,5 15,15 Q 0,25 -15,15" fill="#6D4C41" opacity="0.7"/>
+    <!-- Legs -->
+    <rect x="-12" y="30" width="4" height="6" fill="#5D4037"/>
+    <rect x="-4" y="30" width="4" height="6" fill="#5D4037"/>
+    <rect x="4" y="30" width="4" height="6" fill="#5D4037"/>
+    <rect x="12" y="30" width="4" height="6" fill="#5D4037"/>
+    <!-- Crown (winner) -->
+    <polygon points="0,0 -8,8 -4,8 0,4 4,8 8,8" fill="#FFD700"/>
+  </g>
+  
+  <!-- Mob C (Penguin) -->
+  <g transform="translate(310, 110)">
+    <ellipse cx="0" cy="15" rx="10" ry="15" fill="#000"/>
+    <ellipse cx="0" cy="15" rx="7" ry="12" fill="#FFF"/>
+    <ellipse cx="0" cy="10" rx="8" ry="8" fill="#000"/>
+    <circle cx="-3" cy="8" r="1" fill="#FFF"/>
+    <circle cx="3" cy="8" r="1" fill="#FFF"/>
+    <polygon points="0,12 -2,14 2,14" fill="#FF9800"/>
+    <!-- Flippers -->
+    <ellipse cx="-12" cy="18" rx="4" ry="8" fill="#000"/>
+    <ellipse cx="12" cy="18" rx="4" ry="8" fill="#000"/>
+    <!-- Feet -->
+    <ellipse cx="-3" cy="28" rx="3" ry="2" fill="#FF9800"/>
+    <ellipse cx="3" cy="28" rx="3" ry="2" fill="#FF9800"/>
+  </g>
+  
+  <!-- Vote count bars -->
+  <!-- Mob A votes -->
+  <rect x="50" y="70" width="80" height="10" fill="#424242"/>
+  <rect x="50" y="70" width="32" height="10" fill="#FF5722"/>
+  <text x="90" y="65" text-anchor="middle" font-family="monospace" font-size="10" fill="white">40%</text>
+  
+  <!-- Mob B votes (Winner) -->
+  <rect x="160" y="70" width="80" height="10" fill="#424242"/>
+  <rect x="160" y="70" width="56" height="10" fill="#4CAF50"/>
+  <text x="200" y="65" text-anchor="middle" font-family="monospace" font-size="10" fill="white">70%</text>
+  
+  <!-- Mob C votes -->
+  <rect x="270" y="70" width="80" height="10" fill="#424242"/>
+  <rect x="270" y="70" width="24" height="10" fill="#2196F3"/>
+  <text x="310" y="65" text-anchor="middle" font-family="monospace" font-size="10" fill="white">30%</text>
+  
+  <!-- Voting symbols -->
+  <text x="90" y="95" text-anchor="middle" font-family="monospace" font-size="20">🗳️</text>
+  <text x="200" y="95" text-anchor="middle" font-family="monospace" font-size="20">🏆</text>
+  <text x="310" y="95" text-anchor="middle" font-family="monospace" font-size="20">🗳️</text>
+  
+  <!-- Title -->
+  <text x="200" y="30" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="white">MOB VOTE 2024</text>
+  <text x="200" y="50" text-anchor="middle" font-family="monospace" font-size="12" fill="#FCE4EC">Community Choice Results</text>
+  
+  <!-- Border -->
+  <rect x="0" y="0" width="400" height="225" fill="none" stroke="#E91E63" stroke-width="3" stroke-dasharray="5,5"/>
+</svg>

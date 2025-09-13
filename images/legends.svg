@@ -1,0 +1,106 @@
+<svg width="400" height="225" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="battleSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF5722;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFC107;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="battleGround" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8BC34A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#689F38;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Epic battle background -->
+  <rect width="400" height="150" fill="url(#battleSky)"/>
+  <rect y="150" width="400" height="75" fill="url(#battleGround)"/>
+  
+  <!-- Army formations -->
+  <!-- Good army (left side) -->
+  <g id="goodArmy">
+    <!-- Heroes -->
+    <rect x="30" y="140" width="8" height="15" fill="#2196F3"/>
+    <rect x="45" y="140" width="8" height="15" fill="#4CAF50"/>
+    <rect x="60" y="140" width="8" height="15" fill="#FF9800"/>
+    <rect x="75" y="140" width="8" height="15" fill="#9C27B0"/>
+    
+    <!-- Soldiers -->
+    <rect x="30" y="160" width="6" height="12" fill="#1976D2"/>
+    <rect x="40" y="160" width="6" height="12" fill="#1976D2"/>
+    <rect x="50" y="160" width="6" height="12" fill="#1976D2"/>
+    <rect x="60" y="160" width="6" height="12" fill="#1976D2"/>
+    <rect x="70" y="160" width="6" height="12" fill="#1976D2"/>
+    <rect x="80" y="160" width="6" height="12" fill="#1976D2"/>
+  </g>
+  
+  <!-- Evil army (right side) -->
+  <g id="evilArmy">
+    <!-- Piglins -->
+    <rect x="300" y="140" width="8" height="15" fill="#D32F2F"/>
+    <rect x="315" y="140" width="8" height="15" fill="#D32F2F"/>
+    <rect x="330" y="140" width="8" height="15" fill="#D32F2F"/>
+    <rect x="345" y="140" width="8" height="15" fill="#D32F2F"/>
+    
+    <!-- Zombie Piglins -->
+    <rect x="300" y="160" width="6" height="12" fill="#8D6E63"/>
+    <rect x="310" y="160" width="6" height="12" fill="#8D6E63"/>
+    <rect x="320" y="160" width="6" height="12" fill="#8D6E63"/>
+    <rect x="330" y="160" width="6" height="12" fill="#8D6E63"/>
+    <rect x="340" y="160" width="6" height="12" fill="#8D6E63"/>
+    <rect x="350" y="160" width="6" height="12" fill="#8D6E63"/>
+  </g>
+  
+  <!-- Battle effects -->
+  <!-- Explosions -->
+  <g id="explosions">
+    <circle cx="180" cy="130" r="15" fill="#FF5722" opacity="0.7"/>
+    <circle cx="180" cy="130" r="10" fill="#FF9800" opacity="0.8"/>
+    <circle cx="180" cy="130" r="5" fill="#FFC107"/>
+    
+    <circle cx="220" cy="145" r="12" fill="#FF5722" opacity="0.6"/>
+    <circle cx="220" cy="145" r="8" fill="#FF9800" opacity="0.7"/>
+    <circle cx="220" cy="145" r="4" fill="#FFC107"/>
+  </g>
+  
+  <!-- Strategic structures -->
+  <!-- Tower -->
+  <rect x="150" y="100" width="20" height="50" fill="#795548"/>
+  <rect x="145" y="95" width="30" height="10" fill="#8D6E63"/>
+  <polygon points="160,85 150,95 170,95" fill="#D32F2F"/>
+  
+  <!-- Bridge -->
+  <rect x="120" y="155" width="160" height="8" fill="#8D6E63"/>
+  <rect x="115" y="150" width="10" height="20" fill="#795548"/>
+  <rect x="275" y="150" width="10" height="20" fill="#795548"/>
+  
+  <!-- Command banners -->
+  <g id="banners">
+    <!-- Good banner -->
+    <line x1="100" y1="120" x2="100" y2="160" stroke="#8D6E63" stroke-width="2"/>
+    <rect x="100" y="120" width="20" height="15" fill="#2196F3"/>
+    <text x="110" y="132" text-anchor="middle" font-family="monospace" font-size="8" fill="white">⚔</text>
+    
+    <!-- Evil banner -->
+    <line x1="280" y1="120" x2="280" y2="160" stroke="#8D6E63" stroke-width="2"/>
+    <rect x="280" y="120" width="20" height="15" fill="#D32F2F"/>
+    <text x="290" y="132" text-anchor="middle" font-family="monospace" font-size="8" fill="white">💀</text>
+  </g>
+  
+  <!-- Flying units -->
+  <g id="flyingUnits">
+    <!-- Good flying unit -->
+    <ellipse cx="120" cy="80" rx="8" ry="4" fill="#03A9F4"/>
+    <text x="120" y="85" text-anchor="middle" font-family="monospace" font-size="6" fill="white">🦅</text>
+    
+    <!-- Evil flying unit -->
+    <ellipse cx="260" cy="70" rx="8" ry="4" fill="#795548"/>
+    <text x="260" y="75" text-anchor="middle" font-family="monospace" font-size="6" fill="white">🦇</text>
+  </g>
+  
+  <!-- Title -->
+  <text x="200" y="200" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#FF5722">MINECRAFT LEGENDS</text>
+  <text x="200" y="215" text-anchor="middle" font-family="monospace" font-size="12" fill="#FF8A65">Real-Time Strategy</text>
+  
+  <!-- Border -->
+  <rect x="0" y="0" width="400" height="225" fill="none" stroke="#FF5722" stroke-width="3" stroke-dasharray="5,5"/>
+</svg>
